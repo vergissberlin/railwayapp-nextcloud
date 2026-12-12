@@ -14,6 +14,10 @@ COPY hooks/20-railway-maintenance.sh /docker-entrypoint-hooks.d/post-upgrade/20-
 
 RUN set -eux; \
     chmod +x /railway-entrypoint.sh /usr/local/bin/railway-maintenance.sh /docker-entrypoint-hooks.d/*/*.sh; \
+    # Only one Apache MPM may be loaded (mod_php needs prefork). Blank the other MPM modules instead of
+    # deleting the symlinks: Railway's runtime does not apply file deletions of lower image layers here.
+    for m in event worker; do : > /etc/apache2/mods-available/mpm_$m.load; : > /etc/apache2/mods-available/mpm_$m.conf; done; \
+    a2enmod mpm_prefork; \
     a2enconf railway-remoteip railway-headers; \
     mkdir -p /var/spool/cron/crontabs; \
     echo '*/5 * * * * /usr/local/bin/php -f /var/www/html/cron.php' > /var/spool/cron/crontabs/www-data

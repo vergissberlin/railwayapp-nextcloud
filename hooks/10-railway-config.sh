@@ -42,6 +42,10 @@ set +f
 
 # Remove common admin overview warnings
 if [ -n "${DEFAULT_PHONE_REGION:-}" ]; then occ config:system:set default_phone_region --value="$DEFAULT_PHONE_REGION"; fi
+# Log to stderr so that Nextcloud logs show up in the Railway log view
+occ config:system:set log_type --value=errorlog
+occ config:system:set loglevel --type=integer --value="${LOG_LEVEL:-2}"
+occ config:system:set serverid --type=integer --value="${SERVER_ID:-1}"
 occ config:system:set maintenance_window_start --type=integer --value="${MAINTENANCE_WINDOW_START:-1}"
 
 echo "railway-config: done (background mode: cron)"

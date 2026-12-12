@@ -1,0 +1,20 @@
+<svg width="1280" height="270" viewBox="0 0 1280 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Nextcloud header banner</title>
+  <desc id="desc">Flat gradient banner for the Nextcloud on Railway template.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="270" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1021"/>
+      <stop offset="0.55" stop-color="#0A2A4A"/>
+      <stop offset="1" stop-color="#0082C9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="270" rx="26" fill="url(#bg)"/>
+  <rect x="64" y="60" width="152" height="152" rx="24" fill="#0B1228" opacity="0.92"/>
+  <g stroke="#FFFFFF" stroke-width="15" fill="none">
+    <circle cx="140" cy="136" r="26"/>
+    <circle cx="96" cy="136" r="18"/>
+    <circle cx="184" cy="136" r="18"/>
+  </g>
+  <text x="250" y="132" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="56" font-weight="700">Nextcloud</text>
+  <text x="252" y="180" fill="#BFE3F7" font-family="Inter, Arial, sans-serif" font-size="26">Postgres 18 · Valkey · Cron — complete stack on Railway</text>
+</svg>

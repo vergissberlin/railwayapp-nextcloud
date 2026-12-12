@@ -16,4 +16,9 @@ if [ "$(id -u)" = "0" ] && [ "${NEXTCLOUD_CRON_ENABLED:-true}" = "true" ]; then
     echo "railway-entrypoint: cron sidecar started (cron.php every 5 minutes)"
 fi
 
+# REDIS_SESSIONS=false keeps PHP sessions on local disk instead of Valkey
+if [ "$(id -u)" = "0" ] && [ "${REDIS_SESSIONS:-true}" = "false" ]; then
+    printf 'session.save_handler = files\nsession.save_path = "/tmp"\n' > /usr/local/etc/php/conf.d/zz-railway-session.ini
+fi
+
 exec /entrypoint.sh "$@"

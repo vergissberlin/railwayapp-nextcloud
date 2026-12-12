@@ -1,0 +1,235 @@
+{
+  "services": {
+    "e808fa1c-b6f5-441b-b8c7-f47816e51c12": {
+      "icon": "https://devicons.railway.app/i/postgresql.svg",
+      "name": "Postgres",
+      "build": {},
+      "deploy": {},
+      "source": {
+        "image": "ghcr.io/railwayapp-templates/postgres-ssl:18"
+      },
+      "variables": {
+        "PGDATA": {
+          "isOptional": false,
+          "description": "Location where the database will be initialized",
+          "defaultValue": "/var/lib/postgresql/data/pgdata"
+        },
+        "PGHOST": {
+          "isOptional": false,
+          "description": "Railway private domain name.",
+          "defaultValue": "${{RAILWAY_PRIVATE_DOMAIN}}"
+        },
+        "PGPORT": {
+          "isOptional": false,
+          "description": "Port to connect to Postgres.",
+          "defaultValue": "5432"
+        },
+        "PGUSER": {
+          "isOptional": false,
+          "description": "Database user (used by the Data panel).",
+          "defaultValue": "${{ POSTGRES_USER }}"
+        },
+        "PGDATABASE": {
+          "isOptional": false,
+          "description": "Database name (used by the Data panel).",
+          "defaultValue": "${{POSTGRES_DB}}"
+        },
+        "PGPASSWORD": {
+          "isOptional": false,
+          "description": "Database password (used by the Data panel).",
+          "defaultValue": "${{POSTGRES_PASSWORD}}"
+        },
+        "POSTGRES_DB": {
+          "isOptional": false,
+          "description": "Database created when the image is started.",
+          "defaultValue": "nextcloud"
+        },
+        "POSTGRES_USER": {
+          "isOptional": false,
+          "description": "Database user.",
+          "defaultValue": "nextcloud"
+        },
+        "POSTGRES_PASSWORD": {
+          "isOptional": false,
+          "description": "Generated database password.",
+          "defaultValue": "${{ secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\") }}"
+        },
+        "DATABASE_URL": {
+          "isOptional": false,
+          "description": "Private URL to connect to Postgres.",
+          "defaultValue": "postgresql://${{PGUSER}}:${{POSTGRES_PASSWORD}}@${{RAILWAY_PRIVATE_DOMAIN}}:5432/${{PGDATABASE}}"
+        },
+        "SSL_CERT_DAYS": {
+          "isOptional": true,
+          "description": "SSL certificate expiry in days.",
+          "defaultValue": "820"
+        }
+      },
+      "networking": {
+        "tcpProxies": {},
+        "serviceDomains": {}
+      },
+      "volumeMounts": {
+        "eecf5e1e-2b08-4734-b61d-cae300759391": {
+          "mountPath": "/var/lib/postgresql/data"
+        }
+      }
+    },
+    "d867b158-57e5-4479-af95-1212e94d7db3": {
+      "icon": "https://devicons.railway.app/i/redis.svg",
+      "name": "Valkey",
+      "build": {},
+      "deploy": {
+        "startCommand": "sh -c 'exec valkey-server --requirepass \"$VALKEY_PASSWORD\" --appendonly yes --dir /data'",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "source": {
+        "image": "valkey/valkey:9.2.2-alpine"
+      },
+      "variables": {
+        "VALKEY_PASSWORD": {
+          "isOptional": false,
+          "description": "Generated password for the cache (APCu/Redis-compatible, used for memory cache and file locking).",
+          "defaultValue": "${{ secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\") }}"
+        }
+      },
+      "networking": {
+        "tcpProxies": {},
+        "serviceDomains": {}
+      },
+      "volumeMounts": {
+        "ab17574e-cb09-48e1-b813-3cbe34a5651b": {
+          "mountPath": "/data"
+        }
+      }
+    },
+    "5a63785c-afeb-4348-8cf6-4623b622493f": {
+      "icon": "https://raw.githubusercontent.com/vergissberlin/railwayapp-nextcloud/main/template-header.svg",
+      "name": "Nextcloud",
+      "build": {
+        "builder": "DOCKERFILE"
+      },
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/status.php",
+        "healthcheckTimeout": 600,
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "source": {
+        "repo": "vergissberlin/railwayapp-nextcloud",
+        "branch": "main",
+        "rootDirectory": null
+      },
+      "variables": {
+        "PORT": {
+          "isOptional": false,
+          "description": "Port Apache listens on. Don't change this!",
+          "defaultValue": "80"
+        },
+        "NEXTCLOUD_ADMIN_USER": {
+          "isOptional": false,
+          "description": "Name of the initial administrator account.",
+          "defaultValue": "admin"
+        },
+        "NEXTCLOUD_ADMIN_PASSWORD": {
+          "isOptional": false,
+          "description": "Generated password of the initial administrator. Change it after the first login.",
+          "defaultValue": "${{ secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\") }}"
+        },
+        "NEXTCLOUD_TRUSTED_DOMAINS": {
+          "isOptional": false,
+          "description": "Space separated trusted domains. Add your custom domain here.",
+          "defaultValue": "${{RAILWAY_PUBLIC_DOMAIN}}"
+        },
+        "OVERWRITEPROTOCOL": {
+          "isOptional": false,
+          "description": "Railway terminates TLS, so Nextcloud must generate https URLs.",
+          "defaultValue": "https"
+        },
+        "OVERWRITEHOST": {
+          "isOptional": false,
+          "description": "Public host name used in generated URLs. Set to your custom domain if you add one.",
+          "defaultValue": "${{RAILWAY_PUBLIC_DOMAIN}}"
+        },
+        "OVERWRITECLIURL": {
+          "isOptional": false,
+          "description": "Public URL used for links generated by cron / occ.",
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}"
+        },
+        "TRUSTED_PROXIES": {
+          "isOptional": false,
+          "description": "Railway edge proxy ranges whose X-Forwarded-* headers are trusted.",
+          "defaultValue": "100.64.0.0/10 fd12::/16"
+        },
+        "POSTGRES_HOST": {
+          "isOptional": false,
+          "description": "Postgres host (private network). You don't need to change it!",
+          "defaultValue": "${{Postgres.RAILWAY_PRIVATE_DOMAIN}}"
+        },
+        "POSTGRES_DB": {
+          "isOptional": false,
+          "description": "Postgres database. You don't need to change it!",
+          "defaultValue": "${{Postgres.PGDATABASE}}"
+        },
+        "POSTGRES_USER": {
+          "isOptional": false,
+          "description": "Postgres user. You don't need to change it!",
+          "defaultValue": "${{Postgres.PGUSER}}"
+        },
+        "POSTGRES_PASSWORD": {
+          "isOptional": false,
+          "description": "Postgres password. You don't need to change it!",
+          "defaultValue": "${{Postgres.PGPASSWORD}}"
+        },
+        "REDIS_HOST": {
+          "isOptional": false,
+          "description": "Valkey host (private network). Used for caching, file locking and PHP sessions.",
+          "defaultValue": "${{Valkey.RAILWAY_PRIVATE_DOMAIN}}"
+        },
+        "REDIS_HOST_PORT": {
+          "isOptional": false,
+          "description": "Valkey port.",
+          "defaultValue": "6379"
+        },
+        "REDIS_HOST_PASSWORD": {
+          "isOptional": false,
+          "description": "Valkey password. You don't need to change it!",
+          "defaultValue": "${{Valkey.VALKEY_PASSWORD}}"
+        },
+        "DEFAULT_PHONE_REGION": {
+          "isOptional": true,
+          "description": "ISO 3166-1 country code used for phone numbers without country prefix (e.g. DE, US, FR).",
+          "defaultValue": "DE"
+        },
+        "MAINTENANCE_WINDOW_START": {
+          "isOptional": true,
+          "description": "UTC hour (0-23) at which heavy background jobs may run.",
+          "defaultValue": "1"
+        },
+        "PHP_MEMORY_LIMIT": {
+          "isOptional": true,
+          "description": "PHP memory limit.",
+          "defaultValue": "512M"
+        },
+        "PHP_UPLOAD_LIMIT": {
+          "isOptional": true,
+          "description": "Maximum upload size (PHP and Apache). Raise it for large files.",
+          "defaultValue": "1G"
+        }
+      },
+      "networking": {
+        "tcpProxies": {},
+        "serviceDomains": {
+          "<hasDomain>": {}
+        }
+      },
+      "volumeMounts": {
+        "43d2dca1-c9a9-42af-9f7e-1da84bef8a51": {
+          "mountPath": "/var/www/html"
+        }
+      }
+    }
+  }
+}
