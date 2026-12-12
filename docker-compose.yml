@@ -1,0 +1,48 @@
+# Local development setup (mirrors the Railway template).
+# Images are pinned and tracked by Renovate.
+services:
+  db:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: change_password
+      POSTGRES_DB: nextcloud
+    volumes:
+      - db-data:/var/lib/postgresql
+    restart: always
+
+  valkey:
+    image: valkey/valkey:9.2.2-alpine
+    command: ["valkey-server", "--requirepass", "change_password", "--appendonly", "yes"]
+    volumes:
+      - valkey-data:/data
+    restart: always
+
+  nextcloud:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NEXTCLOUD_ADMIN_USER: admin
+      NEXTCLOUD_ADMIN_PASSWORD: change_password
+      NEXTCLOUD_TRUSTED_DOMAINS: localhost
+      POSTGRES_HOST: db
+      POSTGRES_DB: nextcloud
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: change_password
+      REDIS_HOST: valkey
+      REDIS_HOST_PASSWORD: change_password
+      DEFAULT_PHONE_REGION: DE
+    depends_on:
+      - db
+      - valkey
+    ports:
+      - "8080:80"
+    volumes:
+      - nextcloud-data:/var/www/html
+    restart: always
+
+volumes:
+  db-data: {}
+  valkey-data: {}
+  nextcloud-data: {}

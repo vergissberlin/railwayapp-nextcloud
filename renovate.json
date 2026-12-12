@@ -1,0 +1,42 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Images referenced by the Railway template config (Valkey)",
+      "managerFilePatterns": [
+        "/^template/serializedConfig\\.json$/"
+      ],
+      "matchStrings": [
+        "\"image\":\\s*\"(?<depName>valkey/valkey):(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Nextcloud can only be upgraded one major version at a time",
+      "matchPackageNames": [
+        "nextcloud"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Database / cache majors need a dump or data migration",
+      "matchPackageNames": [
+        "postgres",
+        "valkey/valkey"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}
