@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/vergissberlin/railwayapp-nextcloud/compare/v1.0.1...v1.0.2) (2026-12-17)
+
+
+### Documentation
+
+* point deploy button to published template nextcloud-2 ([#5](https://github.com/vergissberlin/railwayapp-nextcloud/issues/5)) ([935880e](https://github.com/vergissberlin/railwayapp-nextcloud/commit/935880ec11fbfb1d621146a504991f69c9f8378e))
+
 ## [1.0.1](https://github.com/vergissberlin/railwayapp-nextcloud/compare/v1.0.0...v1.0.1) (2026-12-17)
 
 
