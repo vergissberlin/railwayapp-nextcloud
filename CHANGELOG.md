@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.3](https://github.com/vergissberlin/railwayapp-nextcloud/compare/v1.0.2...v1.0.3) (2026-12-23)
+
+
+### Documentation
+
+* absolute template header URL, square logo and clean deploy button ([430c4e9](https://github.com/vergissberlin/railwayapp-nextcloud/commit/430c4e96142cbf39af3fd39c03f8109fd72c0eef))
+* fix template header (absolute banner URL, logo, deploy button) ([869a7e5](https://github.com/vergissberlin/railwayapp-nextcloud/commit/869a7e59505635c4d45e192df84e8ec2120ba7c4))
+
 ## [1.0.2](https://github.com/vergissberlin/railwayapp-nextcloud/compare/v1.0.1...v1.0.2) (2026-12-17)
 
 
