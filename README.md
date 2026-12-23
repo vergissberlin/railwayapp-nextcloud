@@ -1,10 +1,10 @@
 # Nextcloud for railway.app
 
-![Template Header](./template-header.svg)
+![Template Header](https://raw.githubusercontent.com/vergissberlin/railwayapp-nextcloud/main/template-header.svg)
 
 Deploy a **complete** Nextcloud on Railway: the official image (pinned), Postgres 18, Valkey for caching and file locking, and background jobs via cron. Most other Nextcloud templates are a single service with SQLite or no cache and no cron. This one is meant for real use.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nextcloud-2?referralCode=2_sIT9&utm_medium=integration&utm_source=template&utm_campaign=generic)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nextcloud-2?referralCode=2_sIT9)
 
 ## ✨ Features
 
